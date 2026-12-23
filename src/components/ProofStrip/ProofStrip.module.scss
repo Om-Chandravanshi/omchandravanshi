@@ -1,0 +1,79 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.strip {
+  display: grid;
+  grid-template-columns: 1fr;
+  border-top: 1px solid $color-line;
+  border-bottom: 1px solid $color-line;
+  background: $color-obsidian;
+  position: relative;
+  z-index: $z-content;
+
+  @include respond-up($bp-md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include respond-up($bp-lg) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.cell,
+.ctaCell {
+  padding: 2rem $gutter-desktop;
+  border-bottom: 1px solid $color-line;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.45rem;
+
+  @include respond-up($bp-md) {
+    padding: 2.25rem 2.2rem;
+    border-right: 1px solid $color-line;
+  }
+
+  @include respond-up($bp-lg) {
+    border-bottom: none;
+  }
+
+  strong {
+    font-family: $font-display;
+    font-size: clamp(2.1rem, 3.2vw, 2.85rem);
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    color: $color-silver;
+
+    span {
+      color: $color-ember;
+    }
+  }
+
+  p {
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: $color-steel;
+    max-width: 26ch;
+  }
+}
+
+.ctaCell {
+  border-right: none;
+  border-bottom: none;
+  background: rgba(21, 27, 35, 0.48);
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  font-family: $font-mono;
+  font-size: 0.76rem;
+  letter-spacing: 0.14em;
+  line-height: 1.7;
+  color: $color-silver;
+  transition: background-color 0.25s ease, color 0.25s ease;
+
+  &:hover {
+    background: rgba(115, 221, 245, 0.08);
+    color: $color-cyan;
+  }
+}

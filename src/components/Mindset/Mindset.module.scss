@@ -1,0 +1,277 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.mindset {
+  @include section-shell;
+  background-color: $color-graphite;
+  border-bottom: 1px solid $color-line;
+}
+
+.container {
+  @include container;
+}
+
+.sectionLabel {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-family: $font-mono;
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  color: $color-steel;
+  padding-bottom: 1.5rem;
+  margin-bottom: 3rem;
+  border-bottom: 1px solid $color-line;
+
+  span:first-child {
+    color: $color-cyan;
+  }
+}
+
+.expertiseGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+  align-items: start;
+  margin-bottom: 4.5rem;
+
+  @include respond-up($bp-lg) {
+    grid-template-columns: 0.88fr 1.12fr;
+    gap: 4rem;
+  }
+}
+
+.introCol {
+  @include respond-up($bp-lg) {
+    position: sticky;
+    top: 7rem;
+  }
+}
+
+.title {
+  font-family: $font-display;
+  font-weight: 500;
+  font-size: clamp(2.35rem, 4.6vw, 3.85rem);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  color: $color-silver;
+  margin-bottom: 0.85rem;
+
+  em {
+    font-family: $font-serif;
+    font-style: italic;
+    color: $color-ember;
+  }
+}
+
+.muted {
+  color: $color-steel;
+  font-size: 0.98rem;
+  margin-bottom: 2rem;
+}
+
+.thinkingPath {
+  background: $color-obsidian;
+  border: 1px solid $color-line;
+  border-radius: $radius-md;
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  ol {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    font-size: 0.9rem;
+    color: $color-silver;
+    line-height: 1.5;
+
+    span:first-child {
+      font-family: $font-mono;
+      font-size: 0.72rem;
+      color: $color-ember;
+      padding-top: 0.12rem;
+    }
+  }
+}
+
+.eyebrow {
+  font-family: $font-mono;
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  color: $color-cyan;
+}
+
+.focusTag {
+  font-family: $font-mono;
+  font-size: 0.72rem;
+  color: $color-steel;
+  padding-top: 0.75rem;
+  border-top: 1px solid $color-line;
+}
+
+.accordionList {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid $color-line;
+}
+
+.accordionItem {
+  border-bottom: 1px solid $color-line;
+
+  h3 button {
+    width: 100%;
+    padding: 1.75rem 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    text-align: left;
+    color: $color-silver;
+
+    > span {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    svg {
+      color: $color-steel;
+      flex-shrink: 0;
+    }
+  }
+
+  &.expanded h3 button svg {
+    color: $color-ember;
+  }
+}
+
+.itemEyebrow {
+  font-family: $font-mono;
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  color: $color-cyan;
+}
+
+.itemHeadline {
+  font-family: $font-display;
+  font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+  font-weight: 500;
+  line-height: 1.25;
+  color: $color-silver;
+}
+
+.itemBody {
+  padding-bottom: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+
+  p {
+    font-size: 0.98rem;
+    line-height: 1.7;
+    color: rgba(233, 237, 242, 0.85);
+  }
+}
+
+.strengths {
+  font-family: $font-mono;
+  font-size: 0.76rem;
+  color: $color-ember !important;
+}
+
+// Skills Matrix
+.skillsBlock {
+  padding-top: 3rem;
+  border-top: 1px solid $color-line;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.skillsIntro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.skillsEyebrow {
+  font-family: $font-mono;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: $color-cyan;
+}
+
+.skillsNote {
+  font-size: 0.9rem;
+  color: $color-steel;
+}
+
+.skillsGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.15rem;
+
+  @include respond-up($bp-md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include respond-up($bp-xl) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.skillCard {
+  background: $color-obsidian;
+  border: 1px solid $color-line;
+  border-radius: $radius-sm;
+  padding: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  transition: border-color 0.25s ease;
+
+  &:hover {
+    border-color: $color-border-cyan;
+  }
+}
+
+.skillCode {
+  font-family: $font-mono;
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  color: $color-steel;
+}
+
+.skillTitle {
+  font-family: $font-display;
+  font-size: 1.14rem;
+  font-weight: 600;
+  color: $color-silver;
+}
+
+.tagList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.skillTag {
+  font-family: $font-mono;
+  font-size: 0.74rem;
+  color: $color-silver;
+  background: $color-graphite;
+  border: 1px solid $color-line;
+  padding: 0.32rem 0.62rem;
+  border-radius: $radius-xs;
+}

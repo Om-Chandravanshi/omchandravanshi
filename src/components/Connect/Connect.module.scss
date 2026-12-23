@@ -1,0 +1,234 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.connect {
+  @include section-shell;
+  background: linear-gradient(180deg, $color-obsidian 0%, $color-graphite 100%);
+  border-bottom: 1px solid $color-border-subtle;
+}
+
+.container {
+  @include container;
+}
+
+.header {
+  max-width: 760px;
+  margin-bottom: 3rem;
+}
+
+.eyebrow {
+  @include eyebrow-label;
+  margin-bottom: 0.9rem;
+}
+
+.title {
+  @include editorial-heading;
+  font-size: clamp(2.25rem, 5vw, 4.1rem);
+  margin-bottom: 1rem;
+}
+
+.subtitle {
+  font-size: 1.08rem;
+  line-height: 1.7;
+  color: rgba(233, 237, 242, 0.88);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+
+  @include respond-up($bp-lg) {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 2.25rem;
+  }
+}
+
+.composerCard {
+  @include surface-card($color-obsidian);
+  padding: clamp(1.5rem, 3vw, 2.2rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.cardCode {
+  font-family: $font-mono;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  color: $color-cyan;
+}
+
+.topicTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.topicBtn {
+  font-family: $font-mono;
+  font-size: 0.72rem;
+  padding: 0.45rem 0.78rem;
+  border-radius: $radius-xs;
+  border: 1px solid $color-border-subtle;
+  background: $color-graphite;
+  color: $color-steel;
+  transition: all 0.2s ease;
+
+  &:hover {
+    color: $color-silver;
+    border-color: $color-border-medium;
+  }
+
+  &.topicActive {
+    background: rgba(115, 221, 245, 0.12);
+    border-color: $color-cyan;
+    color: $color-cyan;
+  }
+}
+
+.noteLabel {
+  font-family: $font-mono;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: $color-steel;
+}
+
+.noteArea {
+  width: 100%;
+  resize: vertical;
+  background: $color-graphite;
+  border: 1px solid $color-border-medium;
+  border-radius: $radius-sm;
+  padding: 1rem;
+  color: $color-silver;
+  font-family: $font-body;
+  font-size: 0.96rem;
+  line-height: 1.6;
+
+  &:focus {
+    outline: 2px solid $color-cyan;
+    outline-offset: 2px;
+  }
+}
+
+.composerActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 0.25rem;
+}
+
+.copyBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.25rem;
+  border-radius: $radius-xs;
+  border: 1px solid $color-border-medium;
+  background: $color-surface;
+  color: $color-silver;
+  font-family: $font-mono;
+  font-size: 0.78rem;
+
+  &:hover {
+    border-color: $color-cyan;
+    color: $color-cyan;
+  }
+}
+
+.primaryChannel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.8rem 1.35rem;
+  border-radius: $radius-xs;
+  background: $color-silver;
+  color: $color-obsidian;
+  font-family: $font-display;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background: $color-cyan;
+  }
+}
+
+.channelsCol {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.noteBanner {
+  padding: 1.15rem 1.25rem;
+  border-radius: $radius-sm;
+  background: rgba(255, 112, 72, 0.08);
+  border: 1px solid $color-border-ember;
+  font-size: 0.93rem;
+  line-height: 1.6;
+  color: $color-silver;
+
+  strong {
+    color: $color-ember;
+  }
+}
+
+.channelList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.channelCard {
+  @include surface-card($color-obsidian);
+  padding: 1rem 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+
+  &:hover {
+    border-color: $color-cyan;
+    transform: translateX(3px);
+
+    .channelArrow {
+      color: $color-cyan;
+    }
+  }
+}
+
+.channelLeft {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.channelIcon {
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: $radius-xs;
+  display: grid;
+  place-items: center;
+  background: $color-graphite;
+  color: $color-silver;
+}
+
+.channelName {
+  font-family: $font-display;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: $color-silver;
+}
+
+.channelHandle {
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  color: $color-steel;
+}
+
+.channelArrow {
+  color: $color-steel;
+  transition: color 0.2s ease;
+}

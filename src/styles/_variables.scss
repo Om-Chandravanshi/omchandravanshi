@@ -1,0 +1,61 @@
+// ==========================================================================
+// THE BUILDER'S UNIVERSE — DESIGN TOKENS
+// ==========================================================================
+
+// Core Palette
+$color-void: #050505;
+$color-obsidian: #080A0E;
+$color-graphite: #151B23;
+$color-surface: #202832;
+$color-silver: #E9EDF2;
+$color-steel: #919BAA;
+$color-cyan: #73DDF5;
+$color-ember: #FF7048;
+
+// Architectural Hairline & Translucent Tokens
+$color-line: rgba(204, 220, 245, 0.14);
+$color-border-subtle: rgba(233, 237, 242, 0.1);
+$color-border-medium: rgba(233, 237, 242, 0.2);
+$color-border-cyan: rgba(115, 221, 245, 0.36);
+$color-border-ember: rgba(255, 112, 72, 0.42);
+
+$color-cyan-glow: rgba(115, 221, 245, 0.12);
+$color-ember-glow: rgba(255, 112, 72, 0.14);
+$color-obsidian-glass: rgba(5, 5, 5, 0.78);
+$color-graphite-glass: rgba(21, 27, 35, 0.76);
+
+// Typography Stacks (Provided via next/font CSS variables)
+$font-display: var(--font-space-grotesk), "Space Grotesk", system-ui, sans-serif;
+$font-body: var(--font-inter), "Inter", system-ui, sans-serif;
+$font-mono: var(--font-ibm-plex-mono), "IBM Plex Mono", ui-monospace, monospace;
+$font-serif: var(--font-serif), "Cormorant Garamond", Georgia, serif;
+
+// Layout & Spacing
+$container-max: 1400px;
+$container-narrow: 1120px;
+$gutter-desktop: clamp(24px, 5vw, 88px);
+$section-pad-y: clamp(5.5rem, 10vw, 9.5rem);
+
+// Radii
+$radius-xs: 4px;
+$radius-sm: 8px;
+$radius-md: 14px;
+$radius-lg: 22px;
+$radius-pill: 9999px;
+
+// Z-index Layers
+$z-canvas: 0;
+$z-content: 10;
+$z-nav: 100;
+$z-modal: 200;
+$z-curtain: 300;
+
+// Breakpoints
+$bp-sm: 576px;
+$bp-md: 768px;
+$bp-lg: 1024px;
+$bp-xl: 1280px;
+
+// Motion Curves
+$ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+$ease-snap: cubic-bezier(0.16, 1, 0.3, 1);

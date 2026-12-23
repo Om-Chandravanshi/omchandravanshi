@@ -1,0 +1,391 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+@use "../../styles/animations" as *;
+
+.origin {
+  @include section-shell;
+  background-color: $color-graphite;
+  border-bottom: 1px solid $color-line;
+}
+
+.container {
+  @include container;
+}
+
+.sectionLabel {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-family: $font-mono;
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  color: $color-steel;
+  padding-bottom: 1.5rem;
+  margin-bottom: 3rem;
+  border-bottom: 1px solid $color-line;
+
+  span:first-child {
+    color: $color-cyan;
+  }
+}
+
+.aboutGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+  align-items: start;
+
+  @include respond-up($bp-lg) {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 4rem;
+  }
+}
+
+.aboutCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.editorialTitle {
+  font-family: $font-display;
+  font-weight: 500;
+  font-size: clamp(2.4rem, 4.8vw, 4rem);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  color: $color-silver;
+
+  em {
+    font-family: $font-serif;
+    font-style: italic;
+    color: $color-ember;
+  }
+}
+
+.lead {
+  font-size: 1.12rem;
+  color: $color-silver;
+  font-weight: 500;
+}
+
+.paragraphs {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+
+  p {
+    font-size: 0.98rem;
+    line-height: 1.75;
+    color: rgba(233, 237, 242, 0.84);
+  }
+}
+
+.portraitInline {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  padding: 0.85rem;
+  border-radius: $radius-sm;
+  border: 1px solid $color-line;
+  background: rgba(8, 10, 14, 0.45);
+}
+
+.portraitThumb {
+  position: relative;
+  width: 78px;
+  height: 94px;
+  border-radius: $radius-xs;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #d8dee6;
+}
+
+.portraitImg {
+  object-fit: cover;
+  object-position: center top;
+  transition: filter 0.35s ease;
+}
+
+.silverGrade {
+  filter: grayscale(100%) contrast(1.08);
+}
+
+.portraitCaptionCol {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.portraitCaption {
+  font-family: $font-mono;
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  color: $color-steel;
+}
+
+.toneBtn {
+  font-family: $font-mono;
+  font-size: 0.68rem;
+  color: $color-cyan;
+  border-bottom: 1px solid $color-border-cyan;
+  padding-bottom: 0.1rem;
+}
+
+.identityNotes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid $color-line;
+  font-family: $font-mono;
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  color: $color-steel;
+}
+
+// Signal Explorer Card
+.signalExplorer {
+  background: $color-obsidian;
+  border: 1px solid $color-line;
+  border-radius: $radius-md;
+  padding: clamp(1.35rem, 3vw, 2rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.signalTopline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.eyebrow {
+  font-family: $font-mono;
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  color: $color-steel;
+}
+
+.counter {
+  font-family: $font-mono;
+  font-size: 0.72rem;
+  color: $color-cyan;
+}
+
+.signalVisual {
+  position: relative;
+  height: 220px;
+  border-radius: $radius-sm;
+  border: 1px solid $color-border-subtle;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(115, 221, 245, 0.08),
+    rgba(8, 10, 14, 0.9) 70%
+  );
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.orbitalShape {
+  position: relative;
+  width: 148px;
+  height: 148px;
+  transition: transform 0.65s $ease-editorial;
+
+  i {
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgba(233, 237, 242, 0.24);
+    border-radius: 44% 56% 52% 48%;
+    transition: transform 0.65s $ease-editorial, border-color 0.4s ease;
+  }
+
+  i:nth-child(1) {
+    transform: rotate(15deg);
+    border-color: rgba(115, 221, 245, 0.45);
+  }
+  i:nth-child(2) {
+    transform: rotate(65deg) scale(0.84);
+    border-color: rgba(255, 112, 72, 0.45);
+  }
+  i:nth-child(3) {
+    transform: rotate(115deg) scale(0.68);
+  }
+  i:nth-child(4) {
+    transform: rotate(155deg) scale(1.12);
+    border-style: dashed;
+    opacity: 0.45;
+  }
+
+  &.shape_thinker {
+    transform: rotate(45deg);
+  }
+
+  &.shape_educator {
+    transform: rotate(90deg) scale(1.04);
+  }
+}
+
+.centerLabel {
+  position: absolute;
+  font-family: $font-mono;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  color: $color-silver;
+  background: rgba(8, 10, 14, 0.85);
+  padding: 0.35rem 0.75rem;
+  border-radius: $radius-xs;
+  border: 1px solid $color-line;
+}
+
+.signalOptions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.55rem;
+}
+
+.optionBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+  padding: 0.65rem 0.8rem;
+  border-radius: $radius-xs;
+  border: 1px solid $color-border-subtle;
+  background: $color-graphite;
+  font-family: $font-mono;
+  font-size: 0.7rem;
+  color: $color-steel;
+  transition: all 0.2s ease;
+
+  &:hover {
+    color: $color-silver;
+    border-color: $color-border-medium;
+  }
+
+  &.optionActive {
+    background: $color-silver;
+    color: $color-obsidian;
+    border-color: $color-silver;
+    font-weight: 600;
+  }
+}
+
+.signalStory {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+
+  h3 {
+    font-family: $font-display;
+    font-size: 1.32rem;
+    font-weight: 600;
+    color: $color-silver;
+  }
+
+  p {
+    font-size: 0.94rem;
+    line-height: 1.65;
+    color: $color-steel;
+  }
+}
+
+.focusLine {
+  font-family: $font-mono;
+  font-size: 0.72rem;
+  color: $color-cyan;
+  margin-top: 0.25rem;
+}
+
+.signalHint {
+  font-family: $font-mono;
+  font-size: 0.64rem;
+  letter-spacing: 0.12em;
+  color: $color-steel;
+  opacity: 0.7;
+}
+
+// Trajectory grid
+.timelineSection {
+  margin-top: 4.5rem;
+  padding-top: 3rem;
+  border-top: 1px solid $color-line;
+}
+
+.timelineHeader {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: $font-mono;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: $color-cyan;
+  margin-bottom: 1.5rem;
+}
+
+.milestoneGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+
+  @include respond-up($bp-md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include respond-up($bp-xl) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.milestoneCard {
+  background: $color-obsidian;
+  border: 1px solid $color-line;
+  border-radius: $radius-sm;
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  transition: border-color 0.25s ease;
+
+  &:hover {
+    border-color: $color-border-cyan;
+  }
+
+  h3 {
+    font-family: $font-display;
+    font-size: 1.06rem;
+    font-weight: 600;
+    color: $color-silver;
+  }
+
+  p {
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: $color-steel;
+  }
+}
+
+.milestoneTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.phase {
+  font-family: $font-mono;
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  color: $color-ember;
+}
+
+.tag {
+  font-family: $font-mono;
+  font-size: 0.64rem;
+  color: $color-steel;
+}

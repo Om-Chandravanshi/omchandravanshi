@@ -1,0 +1,184 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.voice {
+  @include section-shell;
+  background: linear-gradient(180deg, $color-graphite 0%, $color-obsidian 100%);
+  border-bottom: 1px solid $color-border-subtle;
+}
+
+.container {
+  @include container;
+}
+
+.header {
+  max-width: 720px;
+  margin-bottom: 3.25rem;
+}
+
+.eyebrow {
+  @include eyebrow-label;
+  margin-bottom: 0.9rem;
+}
+
+.title {
+  @include editorial-heading;
+  font-size: clamp(2.25rem, 5vw, 4.1rem);
+  margin-bottom: 1rem;
+}
+
+.subtitle {
+  font-size: 1.04rem;
+  color: $color-steel;
+  line-height: 1.65;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+
+  @include respond-up($bp-lg) {
+    grid-template-columns: 0.95fr 1.25fr;
+    gap: 2rem;
+  }
+}
+
+.editorialCard {
+  @include surface-card($color-obsidian);
+  padding: clamp(1.5rem, 3vw, 2.2rem);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.cardEyebrow {
+  font-family: $font-mono;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: $color-ember;
+}
+
+.cardHeadline {
+  font-family: $font-display;
+  font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: $color-silver;
+}
+
+.pillarList {
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+  margin-top: 0.4rem;
+}
+
+.pillarItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding-top: 0.95rem;
+  border-top: 1px solid $color-border-subtle;
+}
+
+.pillarIndex {
+  font-family: $font-mono;
+  font-size: 0.78rem;
+  color: $color-cyan;
+  padding-top: 0.15rem;
+}
+
+.pillarTitle {
+  font-family: $font-display;
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: $color-silver;
+  margin-bottom: 0.25rem;
+}
+
+.pillarDetail {
+  font-size: 0.9rem;
+  color: $color-steel;
+  line-height: 1.55;
+}
+
+.platformsGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.15rem;
+
+  @include respond-up($bp-sm) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.platformCard {
+  @include surface-card($color-surface);
+  padding: 1.45rem;
+  display: flex;
+  flex-direction: column;
+
+  &:hover {
+    border-color: $color-cyan;
+    transform: translateY(-3px);
+
+    .arrow {
+      color: $color-cyan;
+      transform: translate(2px, -2px);
+    }
+  }
+}
+
+.platformTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.1rem;
+}
+
+.platformIcon {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: $radius-sm;
+  display: grid;
+  place-items: center;
+  background: rgba(8, 10, 14, 0.72);
+  border: 1px solid $color-border-subtle;
+  color: $color-silver;
+}
+
+.arrow {
+  color: $color-steel;
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.platformRole {
+  font-family: $font-mono;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  color: $color-cyan;
+  text-transform: uppercase;
+  margin-bottom: 0.35rem;
+}
+
+.platformName {
+  font-family: $font-display;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: $color-silver;
+}
+
+.platformHandle {
+  font-family: $font-mono;
+  font-size: 0.78rem;
+  color: $color-steel;
+  margin-bottom: 0.75rem;
+}
+
+.platformDesc {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: rgba(233, 237, 242, 0.84);
+}

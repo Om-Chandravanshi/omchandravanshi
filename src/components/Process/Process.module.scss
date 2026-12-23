@@ -1,0 +1,102 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.process {
+  @include section-shell;
+  background-color: $color-obsidian;
+  border-bottom: 1px solid $color-border-subtle;
+}
+
+.container {
+  @include container;
+}
+
+.header {
+  max-width: 700px;
+  margin-bottom: 3.25rem;
+}
+
+.eyebrow {
+  @include eyebrow-label;
+  margin-bottom: 0.9rem;
+}
+
+.title {
+  @include editorial-heading;
+  font-size: clamp(2.25rem, 5vw, 4.1rem);
+  margin-bottom: 1rem;
+}
+
+.subtitle {
+  font-size: 1.04rem;
+  color: $color-steel;
+  line-height: 1.65;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+
+  @include respond-up($bp-md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include respond-up($bp-xl) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.stepCard {
+  @include surface-card($color-graphite);
+  padding: 1.55rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+
+  &:hover {
+    border-color: $color-border-cyan;
+    transform: translateY(-2px);
+  }
+}
+
+.stepTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.stepNum {
+  font-family: $font-display;
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: $color-cyan;
+  line-height: 1;
+}
+
+.artifact {
+  font-family: $font-mono;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: $color-steel;
+  padding: 0.25rem 0.6rem;
+  border-radius: $radius-xs;
+  border: 1px solid $color-border-subtle;
+  background: rgba(8, 10, 14, 0.55);
+}
+
+.stepTitle {
+  font-family: $font-display;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: $color-silver;
+  letter-spacing: -0.01em;
+}
+
+.stepDesc {
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: $color-steel;
+}

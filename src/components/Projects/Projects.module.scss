@@ -1,0 +1,574 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.workshop {
+  @include section-shell;
+  background-color: $color-obsidian;
+  border-bottom: 1px solid $color-line;
+}
+
+.container {
+  @include container;
+}
+
+.sectionLabel {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-family: $font-mono;
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  color: $color-steel;
+  padding-bottom: 1.5rem;
+  margin-bottom: 3rem;
+  border-bottom: 1px solid $color-line;
+
+  span:first-child {
+    color: $color-cyan;
+  }
+}
+
+.topRow {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  margin-bottom: 3.5rem;
+
+  @include respond-up($bp-lg) {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.header {
+  max-width: 720px;
+}
+
+.title {
+  font-family: $font-display;
+  font-weight: 500;
+  font-size: clamp(2.35rem, 5vw, 4.1rem);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  color: $color-silver;
+  margin-bottom: 1rem;
+
+  em {
+    font-family: $font-serif;
+    font-style: italic;
+    color: $color-ember;
+  }
+}
+
+.subtitle {
+  font-size: 1.02rem;
+  color: $color-steel;
+  line-height: 1.65;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.filterBtn {
+  font-family: $font-mono;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  padding: 0.52rem 0.9rem;
+  border-radius: $radius-pill;
+  border: 1px solid $color-line;
+  background: transparent;
+  color: $color-steel;
+  transition: all 0.2s ease;
+
+  &:hover {
+    color: $color-silver;
+    border-color: $color-border-medium;
+  }
+
+  &.filterActive {
+    background: $color-silver;
+    color: $color-obsidian;
+    border-color: $color-silver;
+    font-weight: 600;
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.25rem;
+
+  @include respond-up($bp-lg) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.5rem;
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid $color-line;
+}
+
+.browserFrame {
+  border-radius: $radius-md;
+  overflow: hidden;
+  border: 1px solid $color-line;
+  background: $color-graphite;
+  transition: border-color 0.3s ease, transform 0.35s $ease-editorial;
+
+  .card:hover & {
+    transform: translateY(-3px);
+    border-color: $color-border-medium;
+  }
+
+  .accent_cyan:hover & {
+    border-color: $color-border-cyan;
+  }
+
+  .accent_ember:hover & {
+    border-color: $color-border-ember;
+  }
+}
+
+.browserBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.68rem 1rem;
+  background: rgba(8, 10, 14, 0.75);
+  border-bottom: 1px solid $color-line;
+}
+
+.trafficDots {
+  display: inline-flex;
+  gap: 0.35rem;
+
+  i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: rgba(233, 237, 242, 0.2);
+    display: block;
+  }
+}
+
+.hostLabel {
+  font-family: $font-mono;
+  font-size: 0.66rem;
+  color: $color-steel;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.statusBadge {
+  font-family: $font-mono;
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.55rem;
+  border-radius: $radius-pill;
+  flex-shrink: 0;
+}
+
+.statusLive {
+  color: $color-cyan;
+  background: rgba(115, 221, 245, 0.1);
+  border: 1px solid $color-border-cyan;
+}
+
+.statusDev {
+  color: $color-ember;
+  background: rgba(255, 112, 72, 0.1);
+  border: 1px solid $color-border-ember;
+}
+
+.statusExperiment {
+  color: $color-silver;
+  background: rgba(233, 237, 242, 0.08);
+  border: 1px solid $color-border-medium;
+}
+
+.statusConcept {
+  color: $color-steel;
+  background: rgba(145, 155, 170, 0.08);
+  border: 1px solid $color-line;
+}
+
+.schematicStage {
+  position: relative;
+  height: 185px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: radial-gradient(
+    circle at 75% 25%,
+    rgba(115, 221, 245, 0.08),
+    rgba(21, 27, 35, 0.95) 65%
+  );
+}
+
+.schematicGrid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(233, 237, 242, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(233, 237, 242, 0.04) 1px, transparent 1px);
+  background-size: 26px 26px;
+  pointer-events: none;
+}
+
+.stageCenter {
+  position: relative;
+  z-index: 2;
+  margin-block: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  color: $color-silver;
+
+  svg {
+    color: $color-cyan;
+    margin-bottom: 0.25rem;
+  }
+}
+
+.stageName {
+  font-family: $font-display;
+  font-size: 1.55rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.stageSub {
+  font-family: $font-mono;
+  font-size: 0.72rem;
+  color: $color-steel;
+}
+
+.artifactFooter {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  font-family: $font-mono;
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  color: $color-steel;
+}
+
+.cardCaption {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+
+.workNumber {
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  color: $color-ember;
+  padding-top: 0.35rem;
+  flex-shrink: 0;
+}
+
+.captionBody {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  flex: 1;
+}
+
+.eyebrow {
+  font-family: $font-mono;
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: $color-cyan;
+}
+
+.cardTitle {
+  font-family: $font-display;
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: $color-silver;
+}
+
+.cardSummary {
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: $color-steel;
+}
+
+.techList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.25rem;
+}
+
+.techTag {
+  font-family: $font-mono;
+  font-size: 0.66rem;
+  color: $color-silver;
+  background: $color-graphite;
+  border: 1px solid $color-line;
+  padding: 0.24rem 0.55rem;
+  border-radius: $radius-xs;
+}
+
+.cardActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.15rem;
+  margin-top: 0.5rem;
+}
+
+.caseStudyBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: $font-mono;
+  font-size: 0.74rem;
+  color: $color-silver;
+  padding-bottom: 0.2rem;
+  border-bottom: 1px solid $color-border-medium;
+  transition: color 0.2s ease, border-color 0.2s ease;
+
+  &:hover {
+    color: $color-cyan;
+    border-color: $color-cyan;
+  }
+}
+
+.liveLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: $font-mono;
+  font-size: 0.74rem;
+  color: $color-ember;
+  padding-bottom: 0.2rem;
+  border-bottom: 1px solid transparent;
+
+  &:hover {
+    border-color: $color-ember;
+  }
+}
+
+.githubBanner {
+  margin-top: 3rem;
+  padding: 1.35rem 1.5rem;
+  border-radius: $radius-md;
+  background: $color-graphite;
+  border: 1px solid $color-line;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.githubText {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: $color-steel;
+  font-size: 0.94rem;
+}
+
+.githubBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: $font-mono;
+  font-size: 0.76rem;
+  color: $color-silver;
+  padding: 0.55rem 1rem;
+  border-radius: $radius-pill;
+  border: 1px solid $color-border-medium;
+
+  &:hover {
+    border-color: $color-cyan;
+    color: $color-cyan;
+  }
+}
+
+// Modal Case Study
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: $z-modal;
+  background: rgba(8, 10, 14, 0.86);
+  backdrop-filter: blur(8px);
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+}
+
+.modal {
+  width: 100%;
+  max-width: 880px;
+  max-height: 88vh;
+  background: $color-graphite;
+  border: 1px solid $color-border-medium;
+  border-radius: $radius-md;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.7);
+}
+
+.modalHeader {
+  padding: 1.35rem 1.6rem;
+  background: $color-surface;
+  border-bottom: 1px solid $color-line;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.modalMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-family: $font-mono;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  color: $color-cyan;
+  margin-bottom: 0.4rem;
+}
+
+.modalTitle {
+  font-family: $font-display;
+  font-size: clamp(1.25rem, 2.6vw, 1.75rem);
+  font-weight: 700;
+  color: $color-silver;
+}
+
+.modalClose {
+  color: $color-steel;
+  padding: 0.3rem;
+  border-radius: $radius-xs;
+
+  &:hover {
+    color: $color-silver;
+  }
+}
+
+.modalBody {
+  padding: 1.6rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.studyGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+
+  @include respond-up($bp-md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.studyBlock,
+.studyBlockFull {
+  background: rgba(8, 10, 14, 0.5);
+  border: 1px solid $color-line;
+  border-radius: $radius-sm;
+  padding: 1.15rem;
+
+  h4 {
+    font-family: $font-mono;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    color: $color-ember;
+    margin-bottom: 0.55rem;
+  }
+
+  p {
+    font-size: 0.94rem;
+    line-height: 1.6;
+    color: rgba(233, 237, 242, 0.88);
+  }
+}
+
+.workflowList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+
+  li {
+    font-size: 0.94rem;
+    color: $color-silver;
+    padding-left: 1rem;
+    position: relative;
+
+    &::before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      color: $color-cyan;
+    }
+  }
+}
+
+.modalTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.studyFooter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.15rem;
+  border-radius: $radius-sm;
+  background: rgba(115, 221, 245, 0.06);
+  border: 1px solid $color-border-cyan;
+}
+
+.nextLabel {
+  display: block;
+  font-family: $font-mono;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: $color-cyan;
+  margin-bottom: 0.35rem;
+}
+
+.nextText {
+  font-size: 0.94rem;
+  color: $color-silver;
+}
+
+.modalLiveBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.75rem 1.15rem;
+  border-radius: $radius-pill;
+  background: $color-cyan;
+  color: $color-obsidian;
+  font-family: $font-mono;
+  font-size: 0.76rem;
+  font-weight: 600;
+  flex-shrink: 0;
+}

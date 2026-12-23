@@ -1,0 +1,104 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.footer {
+  background: $color-obsidian;
+  padding-top: 4rem;
+  padding-bottom: 2.5rem;
+}
+
+.container {
+  @include container;
+}
+
+.top {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid $color-border-subtle;
+
+  @include respond-up($bp-md) {
+    grid-template-columns: 1.4fr 0.8fr 0.8fr;
+  }
+}
+
+.brandCol {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  max-width: 440px;
+}
+
+.name {
+  font-family: $font-display;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: $color-silver;
+}
+
+.tagline {
+  font-family: $font-mono;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  color: $color-cyan;
+}
+
+.closing {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: $color-steel;
+  margin-top: 0.35rem;
+}
+
+.linksCol {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.colTitle {
+  font-family: $font-mono;
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  color: $color-steel;
+}
+
+.linkList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.92rem;
+  color: rgba(233, 237, 242, 0.86);
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: $color-cyan;
+  }
+}
+
+.bottom {
+  padding-top: 1.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-family: $font-mono;
+  font-size: 0.72rem;
+  color: $color-steel;
+}
+
+.backTop {
+  color: $color-silver;
+
+  &:hover {
+    color: $color-cyan;
+  }
+}

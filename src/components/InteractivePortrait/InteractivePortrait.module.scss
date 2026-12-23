@@ -1,0 +1,115 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.portraitStage {
+  position: relative;
+  width: min(86vw, 390px);
+  height: 410px;
+  margin: 1.5rem auto -2rem;
+  z-index: 3;
+  pointer-events: none;
+  order: 3;
+  perspective: 1100px;
+
+  @include respond-up($bp-lg) {
+    position: absolute;
+    right: clamp(2%, 5vw, 7%);
+    bottom: 0;
+    margin: 0;
+    width: clamp(410px, 41vw, 590px);
+    height: min(84vh, 760px);
+    order: initial;
+  }
+
+  &.interactive {
+    pointer-events: auto;
+  }
+}
+
+.portraitBackdropGlow {
+  position: absolute;
+  inset: 8% 4% 10%;
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      circle at 24% 46%,
+      rgba(255, 76, 62, 0.28),
+      transparent 52%
+    ),
+    radial-gradient(
+      circle at 76% 38%,
+      rgba(64, 178, 255, 0.26),
+      transparent 54%
+    );
+  filter: blur(32px);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.orbitalSvg {
+  position: absolute;
+  inset: -6% -8% 2%;
+  width: 116%;
+  height: 104%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.78;
+}
+
+.cursorGlow {
+  position: absolute;
+  inset: -6%;
+  border-radius: 50%;
+  filter: blur(22px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.tiltPlane {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform-origin: center 62%;
+  will-change: transform;
+  z-index: 2;
+}
+
+.cutoutWrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform: translateZ(22px);
+}
+
+.cutoutImage {
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(-16px 12px 34px rgba(255, 76, 62, 0.16))
+    drop-shadow(16px -8px 36px rgba(64, 178, 255, 0.16));
+  transition: filter 0.35s $ease-editorial;
+
+  .portraitStage.interactive:hover & {
+    filter: drop-shadow(-20px 14px 40px rgba(255, 76, 62, 0.24))
+      drop-shadow(20px -10px 42px rgba(64, 178, 255, 0.24));
+  }
+}
+
+.rimSheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  z-index: 2;
+}
+
+.bottomFade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 22%;
+  background: linear-gradient(to top, $color-void 12%, transparent 100%);
+  z-index: 3;
+  pointer-events: none;
+}
